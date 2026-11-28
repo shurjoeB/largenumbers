@@ -191,6 +191,25 @@
       color:var(--color-ink);
       transform:translateX(3px);
     }
+
+    /* ── Mobile nav + hamburger ── */
+    .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0}
+    .hamburger span{display:block;width:22px;height:2px;background:var(--color-ink);border-radius:1px;transition:transform .2s,opacity .2s}
+    .hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+    .hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;top:57px;left:0;right:0;bottom:0;background:var(--color-paper);z-index:99;padding:var(--space-6) var(--page-gutter);overflow-y:auto;border-top:var(--border-thin)}
+    .mobile-menu.open{display:block}
+    .mm-section{margin-bottom:var(--space-6)}
+    .mm-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--color-ink-muted);margin-bottom:var(--space-3);display:block}
+    .mm-link{display:block;font-size:20px;font-family:var(--font-display);color:var(--color-ink);text-decoration:none;padding:var(--space-3) 0;border-bottom:var(--border-thin)}
+    .mm-link:hover{color:var(--color-ink-muted)}
+    .mm-standalone{margin-top:var(--space-4)}
+    @media(max-width:768px){
+      .nav-group,.site-nav>a:not(.brand){display:none!important}
+      .site-nav .spacer{flex:1}
+      .hamburger{display:flex}
+    }
   </style>
 </head>
 <body>
@@ -217,7 +236,22 @@
   <a href="about.html">About</a>
   <span class="spacer"></span>
   <button id="themeToggle" class="theme-toggle" aria-label="Switch colour theme">◑ Dark</button>
+  <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-section">
+    <p class="mm-label">Government</p>
+    <a href="scams.html" class="mm-link">The Scale of the Scam</a>
+    <a href="union-budget.html" class="mm-link">Union Budget</a>
+  </div>
+  <div class="mm-section">
+    <p class="mm-label">Economics</p>
+    <a href="fii-outflows.html" class="mm-link">FPI Net Flows</a>
+    <a href="gdp-index.html" class="mm-link">Global GDP</a>
+  </div>
+  <a href="index.html" class="mm-link mm-standalone">Home</a>
+  <a href="about.html" class="mm-link mm-standalone">About</a>
+</div>
 
 <div class="home-wrap">
 
@@ -299,6 +333,23 @@ document.querySelectorAll('.nav-group-label').forEach(function(label){
 document.addEventListener('click',function(){
   document.querySelectorAll('.nav-group.open').forEach(function(x){x.classList.remove('open')});
 });
+/* hamburger */
+(function(){
+  var hb=document.getElementById('hamburger');
+  var mm=document.getElementById('mobileMenu');
+  if(!hb||!mm)return;
+  hb.addEventListener('click',function(e){
+    var open=mm.classList.toggle('open');
+    hb.setAttribute('aria-expanded',String(open));
+    e.stopPropagation();
+  });
+  document.addEventListener('click',function(e){
+    if(mm.classList.contains('open')&&!mm.contains(e.target)&&e.target!==hb){
+      mm.classList.remove('open');
+      hb.setAttribute('aria-expanded','false');
+    }
+  });
+})();
 </script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a9a8392d370348f2af5412688bcc406e"}'></script>
