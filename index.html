@@ -2,11 +2,304 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=scams.html">
-  <title>largenumbers.in</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>largenumbers.in — India's large numbers, made sense of</title>
+  <meta name="description" content="Visualisations that contextualise what ₹1 lakh crore, $5 trillion, or 50 million units actually mean. India's big numbers, put in perspective.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="largenumbers.in">
+  <meta property="og:title" content="largenumbers.in — India's large numbers, made sense of">
+  <meta property="og:description" content="Visualisations that contextualise what ₹1 lakh crore, $5 trillion, or 50 million units actually mean. India's big numbers, put in perspective.">
+  <meta property="og:url" content="https://largenumbers.in/">
+  <meta property="og:image" content="https://largenumbers.in/css/image/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="largenumbers.in — India's large numbers, made sense of">
+  <meta name="twitter:description" content="Visualisations that contextualise what ₹1 lakh crore, $5 trillion, or 50 million units actually mean. India's big numbers, put in perspective.">
+  <meta name="twitter:image" content="https://largenumbers.in/css/image/og-default.png">
+  <link rel="canonical" href="https://largenumbers.in/">
+  <script>try{var t=sessionStorage.getItem('ln-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --color-paper:    #F7FAF6;
+      --color-ink:      #2F4B26;
+      --color-ink-2:    rgba(47,75,38,0.6);
+      --color-ink-muted:rgba(47,75,38,0.55);
+      --color-grid:     rgba(47,75,38,0.06);
+      --color-line:     rgba(47,75,38,0.15);
+      --color-blue:     #1A5A9E;
+      --font-ui:        'Inter', system-ui, sans-serif;
+      --font-display:   Georgia, "Times New Roman", serif;
+      --border-thin:    1px solid rgba(47,75,38,0.15);
+      --radius-sm:      6px;
+      --radius-md:      10px;
+      --page-gutter:    clamp(16px, 4vw, 48px);
+      --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+      --space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;
+    }
+    @media (prefers-color-scheme:dark){
+      :root:not([data-theme="light"]){
+        --color-paper:    #020122;
+        --color-ink:      #F2F3AE;
+        --color-ink-2:    rgba(242,243,174,0.6);
+        --color-ink-muted:rgba(242,243,174,0.5);
+        --color-grid:     rgba(242,243,174,0.06);
+        --color-line:     rgba(242,243,174,0.12);
+        --color-blue:     #FC9E4F;
+        --border-thin:    1px solid rgba(242,243,174,0.12);
+      }
+    }
+    html[data-theme="dark"]{
+      --color-paper:    #020122;
+      --color-ink:      #F2F3AE;
+      --color-ink-2:    rgba(242,243,174,0.6);
+      --color-ink-muted:rgba(242,243,174,0.5);
+      --color-grid:     rgba(242,243,174,0.06);
+      --color-line:     rgba(242,243,174,0.12);
+      --color-blue:     #FC9E4F;
+      --border-thin:    1px solid rgba(242,243,174,0.12);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--color-paper);color:var(--color-ink);font-family:var(--font-ui)}
+    body{min-height:100vh;-webkit-font-smoothing:antialiased}
+
+    /* ── Nav ── */
+    .site-nav{
+      position:sticky;top:0;z-index:100;
+      background:var(--color-paper);border-bottom:var(--border-thin);
+      padding:var(--space-3) var(--page-gutter);
+      display:flex;align-items:center;gap:var(--space-5)
+    }
+    .site-nav .brand{display:inline-flex;align-items:center;text-decoration:none}
+    .brand-logo{height:32px;width:auto;display:block}
+    .brand-logo--dark{display:none}
+    html[data-theme="dark"] .brand-logo--light{display:none}
+    html[data-theme="dark"] .brand-logo--dark{display:block}
+    @media(prefers-color-scheme:dark){
+      :root:not([data-theme="light"]) .brand-logo--light{display:none}
+      :root:not([data-theme="light"]) .brand-logo--dark{display:block}
+    }
+    .site-nav a{color:var(--color-ink-muted);text-decoration:none;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+    .site-nav a.active,.site-nav a:hover{color:var(--color-ink)}
+    .site-nav .spacer{flex:1}
+    .nav-group{position:relative;display:flex;align-items:center}
+    .nav-group-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;color:var(--color-ink-muted);cursor:default;padding:4px 0;display:flex;align-items:center;gap:4px}
+    .nav-group-label::after{content:'▾';font-size:8px;opacity:.6}
+    .nav-group:hover .nav-group-label{color:var(--color-ink)}
+    .nav-dropdown{display:none;position:absolute;top:100%;left:-12px;background:var(--color-paper);border:var(--border-thin);border-radius:var(--radius-md);padding:6px 0;min-width:140px;box-shadow:0 8px 24px rgba(0,0,0,.12);z-index:200}
+    .nav-group::before{content:'';position:absolute;top:100%;left:0;right:0;height:12px}
+    .nav-group:hover .nav-dropdown,.nav-group.open .nav-dropdown{display:block}
+    .nav-dropdown a{display:block;padding:12px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:500;color:var(--color-ink-muted);text-decoration:none;white-space:nowrap}
+    .nav-dropdown a:hover,.nav-dropdown a.active{color:var(--color-ink);background:var(--color-grid)}
+    .nav-group:last-of-type .nav-dropdown,.nav-group:nth-last-of-type(2) .nav-dropdown{left:auto;right:0}
+    .theme-toggle{background:none;border:var(--border-thin);border-radius:var(--radius-sm);padding:4px 12px;cursor:pointer;font-size:11px;font-family:var(--font-ui);color:var(--color-ink-muted);letter-spacing:.04em;transition:color .15s,background .15s}
+    .theme-toggle:hover{color:var(--color-ink);background:var(--color-grid)}
+
+    /* ── Home layout ── */
+    .home-wrap{
+      max-width:1200px;
+      margin-inline:auto;
+      padding:var(--space-8) var(--page-gutter);
+    }
+
+    /* ── Hero ── */
+    .hero{
+      max-width:720px;
+      margin-bottom:var(--space-8);
+      padding-bottom:var(--space-7);
+      border-bottom:var(--border-thin);
+    }
+    .hero-eyebrow{
+      font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+      font-weight:600;color:var(--color-ink-muted);
+      margin-bottom:var(--space-4);
+    }
+    .hero-headline{
+      font-family:var(--font-display);
+      font-size:clamp(40px,6vw,72px);
+      font-weight:400;
+      line-height:1.05;
+      letter-spacing:-.02em;
+      color:var(--color-ink);
+      margin-bottom:var(--space-5);
+    }
+    .hero-body{
+      font-size:17px;line-height:1.75;
+      color:var(--color-ink-muted);
+      max-width:560px;
+    }
+
+    /* ── Card grid ── */
+    .studies-label{
+      font-size:11px;text-transform:uppercase;letter-spacing:.12em;
+      font-weight:600;color:var(--color-ink-muted);
+      margin-bottom:var(--space-5);
+    }
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:var(--space-5);
+    }
+    .study-card{
+      display:block;
+      text-decoration:none;
+      border:var(--border-thin);
+      border-radius:var(--radius-md);
+      padding:var(--space-6);
+      background:var(--color-paper);
+      transition:border-color .15s,background .15s,transform .15s;
+    }
+    .study-card:hover{
+      border-color:var(--color-ink);
+      background:var(--color-grid);
+      transform:translateY(-2px);
+    }
+    .card-category{
+      font-size:10px;text-transform:uppercase;letter-spacing:.12em;
+      font-weight:600;color:var(--color-ink-muted);
+      margin-bottom:var(--space-3);
+    }
+    .card-title{
+      font-family:var(--font-display);
+      font-size:22px;line-height:1.2;
+      font-weight:400;
+      color:var(--color-ink);
+      margin-bottom:var(--space-3);
+    }
+    .card-desc{
+      font-size:13px;line-height:1.6;
+      color:var(--color-ink-muted);
+      margin-bottom:var(--space-5);
+    }
+    .card-meta{
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .card-tag{
+      font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+      font-weight:600;
+      padding:3px 8px;
+      border-radius:4px;
+      background:var(--color-grid);
+      color:var(--color-ink-muted);
+    }
+    .card-arrow{
+      font-size:16px;color:var(--color-ink-muted);
+      transition:color .15s,transform .15s;
+    }
+    .study-card:hover .card-arrow{
+      color:var(--color-ink);
+      transform:translateX(3px);
+    }
+  </style>
 </head>
 <body>
-  <script>window.location.replace('scams.html');</script>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">
+    <img src="css/image/largenumbers_light.png" class="brand-logo brand-logo--light" alt="largenumbers.in">
+    <img src="css/image/largenumbers_dark.png" class="brand-logo brand-logo--dark" alt="largenumbers.in">
+  </a>
+  <div class="nav-group">
+    <span class="nav-group-label">Government</span>
+    <div class="nav-dropdown">
+      <a href="scams.html">Scams</a>
+      <a href="union-budget.html">Union Budget</a>
+    </div>
+  </div>
+  <div class="nav-group">
+    <span class="nav-group-label">Economics</span>
+    <div class="nav-dropdown">
+      <a href="fii-outflows.html">FPI Flows</a>
+      <a href="gdp-index.html">Global GDP</a>
+    </div>
+  </div>
+  <a href="about.html">About</a>
+  <span class="spacer"></span>
+  <button id="themeToggle" class="theme-toggle" aria-label="Switch colour theme">◑ Dark</button>
+</nav>
+
+<div class="home-wrap">
+
+  <div class="hero">
+    <p class="hero-eyebrow">largenumbers.in</p>
+    <h1 class="hero-headline">Large numbers<br>stop making sense.</h1>
+    <p class="hero-body">We encounter very large numbers every day — Nvidia crosses $5 trillion, FIIs pull out ₹50,000 crore, the government spends ₹3,335 crore on elections. After a point, they all blur together. This is an effort to put them in perspective.</p>
+  </div>
+
+  <p class="studies-label">Studies</p>
+
+  <div class="card-grid">
+
+    <a href="scams.html" class="study-card">
+      <p class="card-category">Government</p>
+      <h2 class="card-title">The Scale of the Scam</h2>
+      <p class="card-desc">India's biggest financial scams mapped against the Swachh Bharat Mission budget. How much did we actually lose — in terms we can understand?</p>
+      <div class="card-meta">
+        <span class="card-tag">1990–2026</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="fii-outflows.html" class="study-card">
+      <p class="card-category">Economics</p>
+      <h2 class="card-title">FPI Net Flows</h2>
+      <p class="card-desc">Monthly foreign portfolio investment into Indian equity and debt markets since 2000, adjusted for inflation. How big is a "big" outflow?</p>
+      <div class="card-meta">
+        <span class="card-tag">2000–2026 · Monthly</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="gdp-index.html" class="study-card">
+      <p class="card-category">Economics</p>
+      <h2 class="card-title">Global GDP</h2>
+      <p class="card-desc">Every country's GDP in one view, scaled against a reference point: Elon Musk's net worth. Filter by continent, switch between views.</p>
+      <div class="card-meta">
+        <span class="card-tag">195 countries · 2024</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <a href="union-budget.html" class="study-card">
+      <p class="card-category">Government</p>
+      <h2 class="card-title">Union Budget</h2>
+      <p class="card-desc">India's annual Union Budget allocations — where the money goes, broken down and contextualised against the numbers that matter.</p>
+      <div class="card-meta">
+        <span class="card-tag">Annual</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  toggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '◑ Light' : '◑ Dark';
+  toggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { sessionStorage.setItem('ln-theme', next); } catch(e) {}
+    toggle.textContent = next === 'dark' ? '◑ Light' : '◑ Dark';
+  });
+</script>
+<!-- Nav: tap-to-open for mobile -->
+<script>
+document.querySelectorAll('.nav-group-label').forEach(function(label){
+  label.addEventListener('click',function(e){
+    var g=label.closest('.nav-group'),open=g.classList.contains('open');
+    document.querySelectorAll('.nav-group.open').forEach(function(x){x.classList.remove('open')});
+    if(!open)g.classList.add('open');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click',function(){
+  document.querySelectorAll('.nav-group.open').forEach(function(x){x.classList.remove('open')});
+});
+</script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a9a8392d370348f2af5412688bcc406e"}'></script>
 </body>
