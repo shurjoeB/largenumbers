@@ -122,6 +122,76 @@
     }
     .about-body p+p{margin-top:var(--space-5)}
 
+    /* ── Suggestion form ── */
+    .suggest-section{
+      margin-top:var(--space-8);
+      padding-top:var(--space-7);
+      border-top:var(--border-thin);
+    }
+    .suggest-eyebrow{
+      font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+      font-weight:600;color:var(--color-ink-muted);margin-bottom:var(--space-4);
+    }
+    .suggest-headline{
+      font-family:var(--font-display);
+      font-size:clamp(24px,4vw,36px);
+      font-weight:400;line-height:1.1;letter-spacing:-.01em;
+      color:var(--color-ink);margin-bottom:var(--space-3);
+    }
+    .suggest-subtext{
+      font-size:15px;line-height:1.65;color:var(--color-ink-muted);
+      margin-bottom:var(--space-6);
+    }
+    .suggest-form{display:flex;flex-direction:column;gap:var(--space-4)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+    @media(max-width:520px){.form-row{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:var(--space-2)}
+    .field label{
+      font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+      font-weight:600;color:var(--color-ink-muted);
+    }
+    .field input,.field textarea{
+      background:none;
+      border:var(--border-thin);
+      border-radius:var(--radius-sm);
+      padding:10px 14px;
+      font-size:15px;font-family:var(--font-ui);
+      color:var(--color-ink);
+      outline:none;
+      transition:border-color .15s;
+      resize:vertical;
+    }
+    .field input::placeholder,.field textarea::placeholder{color:var(--color-ink-muted);opacity:.6}
+    .field input:focus,.field textarea:focus{border-color:var(--color-ink)}
+    .suggest-submit{
+      align-self:flex-start;
+      background:var(--color-ink);color:var(--color-paper);
+      border:none;border-radius:var(--radius-sm);
+      padding:10px 24px;
+      font-size:13px;font-family:var(--font-ui);font-weight:600;
+      letter-spacing:.04em;cursor:pointer;
+      transition:opacity .15s;
+    }
+    .suggest-submit:hover{opacity:.8}
+    .suggest-submit:disabled{opacity:.4;cursor:default}
+    .form-status{
+      font-size:14px;line-height:1.6;padding:12px 16px;
+      border-radius:var(--radius-sm);display:none;
+    }
+    .form-status.success{
+      background:rgba(47,75,38,0.08);
+      color:var(--color-ink);
+      border:var(--border-thin);
+      display:block;
+    }
+    .form-status.error{
+      background:rgba(180,30,30,0.07);
+      color:#a02020;
+      border:1px solid rgba(180,30,30,0.2);
+      display:block;
+    }
+    html[data-theme="dark"] .form-status.error{color:#f08080;border-color:rgba(240,128,128,0.25);background:rgba(240,128,128,0.07)}
+
     /* ── Mobile nav + hamburger ── */
     .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0}
     .hamburger span{display:block;width:22px;height:2px;background:var(--color-ink);border-radius:1px;transition:transform .2s,opacity .2s}
@@ -192,6 +262,32 @@
       <p>We come across very large numbers every day: Nvidia crosses $5 trillion in market cap, FIIs take out $50 million from the Indian markets, the BJP spends ₹3,335 crore on elections in 2024–25, so on and so forth. After a certain threshold we can't comprehend these very large numbers — the FII outflow gets lumped in the same group of numbers as Nvidia's market cap in our head.</p>
       <p>This space is an effort to contextualise these very large numbers in relatable terms and make sense of the numbers which we struggle with when represented in their absolute form.</p>
     </div>
+
+    <div class="suggest-section">
+      <p class="suggest-eyebrow">Suggest a topic</p>
+      <h2 class="suggest-headline">What number should<br>we make sense of next?</h2>
+      <p class="suggest-subtext">If there's a large number in the news that's hard to grasp, tell us. We'll try to put it in perspective.</p>
+
+      <form class="suggest-form" id="suggestForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="sg-name">Your name</label>
+            <input type="text" id="sg-name" name="name" placeholder="e.g. Priya S." autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="sg-location">Location</label>
+            <input type="text" id="sg-location" name="location" placeholder="e.g. Mumbai, India" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="sg-suggestion">Your suggestion <span style="color:var(--color-ink)">*</span></label>
+          <textarea id="sg-suggestion" name="suggestion" rows="4" placeholder="e.g. The ₹11 lakh crore defence budget — what does it actually buy?" required></textarea>
+        </div>
+        <div class="form-status" id="formStatus" role="alert" aria-live="polite"></div>
+        <button type="submit" class="suggest-submit" id="suggestBtn">Send suggestion →</button>
+      </form>
+    </div>
+
   </div>
 </div>
 
@@ -235,6 +331,49 @@ document.addEventListener('click',function(){
       hb.setAttribute('aria-expanded','false');
     }
   });
+})();
+</script>
+<script>
+(function(){
+  var form = document.getElementById('suggestForm');
+  var btn  = document.getElementById('suggestBtn');
+  var status = document.getElementById('formStatus');
+  if(!form) return;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var suggestion = document.getElementById('sg-suggestion').value.trim();
+    if(!suggestion){ showStatus('error','Please add your suggestion before sending.'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    var data = new FormData(form);
+    fetch('https://formspree.io/f/mvkanrvj', {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    })
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,json:j}; }); })
+    .then(function(res){
+      if(res.ok){
+        showStatus('success','Thanks — we got it! We’ll look at this for a future study.');
+        form.reset();
+      } else {
+        var msg = (res.json.errors||[]).map(function(x){return x.message;}).join(', ') || 'Something went wrong. Please try again.';
+        showStatus('error', msg);
+      }
+    })
+    .catch(function(){ showStatus('error','Network error — check your connection and try again.'); })
+    .finally(function(){ btn.disabled=false; btn.textContent='Send suggestion →'; });
+  });
+
+  function showStatus(type, msg){
+    status.className = 'form-status ' + type;
+    status.textContent = msg;
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics -->
